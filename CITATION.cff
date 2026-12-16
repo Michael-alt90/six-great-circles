@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint by Michael-alt90 and identify the version of the certificate you used."
+type: software
+title: "Exact verifiers for six great circles and their poles"
+authors:
+  - family-names: "Michael-alt90"
+    alias: "Michael-alt90"
+version: "1.0.0-rc.1"
+license: MIT
+keywords:
+  - spherical cubature
+  - computer-assisted proof
+  - great circles
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Michael-alt90"
+      alias: "Michael-alt90"
+  title: "Six great circles and their poles: A sharp degree bound for spherical cubature"
+  version: "1.0.0-rc.1"
+  year: 2026
+  license: CC-BY-4.0
+  notes: "AI-assisted preprint for review. The integer certificate is part of the proof."

@@ -1,0 +1,7 @@
+72 points, degree 11: 364 monomials passed, z^12 fails
+96 points, degree 13: 560 monomials passed, z^14 fails
+Unshifted and half-transfer controls fail at frequency 12
+McLaren 50: 56 even moments passed, z^12 error -8/135135
+Bellet et al. 56: 56 even moments passed, z^12 error -128/405405
+Popov means of u, u^2 and u(1-u): 16/21, 2048/3003, 80/1001
+PASS

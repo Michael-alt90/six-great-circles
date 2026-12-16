@@ -1,0 +1,8 @@
+Input SHA-256 bd78ae4bb2b6902d989992926d6b67cda0c6eff6d9b04fcbe57b7d22d9e16424
+Input terms 158 and right-side orbit representatives 147
+Intentional perturbation alter-scale
+Cartesian averages in dQ, nonzero 32038
+Pole averages reached 24457, residuals 0
+Mean before subtraction, nonzero 9909
+Mean averages reached 9915, residuals 462
+REJECT

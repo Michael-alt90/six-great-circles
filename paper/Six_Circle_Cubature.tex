@@ -1,0 +1,203 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.98in,bottom=1in,headheight=15pt,headsep=21pt,footskip=34pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,charter}
+\usepackage[scaled=.9]{helvet}
+\usepackage{microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{193248}
+\definecolor{sea}{HTML}{076B66}
+\definecolor{rust}{HTML}{A04624}
+\definecolor{soft}{HTML}{EFF6F5}
+\definecolor{cool}{HTML}{506574}
+\definecolor{edge}{HTML}{77A4A6}
+\hypersetup{pdftitle={Six great circles and their poles: A sharp degree bound for spherical cubature},pdfauthor={Michael-alt90},pdfsubject={AI-assisted mathematical preprint for review},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\headrulewidth}{0.35pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SPHERICAL CUBATURE\hspace{1.1em}/\hspace{1.1em}SIX GREAT CIRCLES}
+\fancyhead[R]{\sffamily\footnotesize\color{cool}Michael-alt90\hspace{1.1em}16 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{cool}AI-assisted preprint\quad$\cdot$\quad Independent peer review pending\quad$\cdot$\quad v1.0.0-rc.1}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\color{rust}\bfseries\small #1\enspace/\enspace}\hspace{1pt}{\sffamily\color{ink}\bfseries\LARGE #2}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\emphlead}[1]{{\bfseries\color{ink}#1}\enspace}
+\newcommand{\av}{\mathcal{A}}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\Sph}{S^2}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\boxtext}[1]{\par\medskip\begingroup\setlength{\fboxsep}{11pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-22pt}{#1}}\par\endgroup\smallskip}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\linespread{1.075}\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Statement and sharpness}{sec1}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Six great circles and their poles\par}
+{\sffamily\large\color{sea}A sharp degree bound for spherical cubature\par}
+\vspace{2pt}
+{\sffamily\bfseries Michael-alt90}\quad{\sffamily\small\color{cool}16 December 2026\quad / \quad Preprint for review}
+\medskip
+
+\emphlead{Abstract.}How accurately can one integrate on a sphere if all measurements must lie on six great circles or at their poles? The maximum polynomial degree over such arrangements is eleven. We prove the upper bound with an exact polynomial certificate that covers arbitrary intersections, repeated circles and signed weights. A classical product rule gives equality. If the six pole pairs are replaced by freely placed antipodal pairs, we give a positive rule of degree thirteen.
+
+\sub{1\quad The support constraint}
+Let $\sigma$ be the area measure of mass one on $\Sph\subset\RR^3$ and write $\mean f=\int f\,d\sigma$.
+For six nonzero vectors $n_0,\ldots,n_5$ let
+\[
+ X=\bigcup_{i=0}^5\left(\{x\in\Sph:n_i\cdot x=0\}
+             \ \cup\ \{\pm n_i/\|n_i\|\}\right).
+\]
+A rule of degree $d$ has finitely many $x_k\in X$ and real weights $w_k$ such that
+$\sum_k w_k f(x_k)=\mean f$ for every real polynomial of total degree at most $d$.
+The same nodes and weights apply to all these polynomials. A rule may leave some permitted sites unused. We take the maximum over arrangements. A particular arrangement can have lower degree.
+
+\boxtext{\textbf{Theorem.} For every choice of the six normals there is a polynomial of degree twelve that vanishes on $X$ and has strictly positive spherical mean. Thus no rule on $X$ has degree twelve. For some choices of normals a positive rule has degree eleven.}
+
+\sub{Where the poles matter}
+A product of six plane equations vanishes on all six circles. Its square has a positive integral, but a pole lying off every circle can detect it. Our proof replaces the square with a product that also vanishes at those extra points. The same argument works even when some normals coincide.
+
+\emphlead{Attainment.}Take the six Gauss--Legendre heights $z_j$ with weights $a_j$ for $dz$ on $[-1,1]$. At each height use the twelve longitudes $k\pi/6$, $0\le k<12$, with weight $a_j/24$ per point \cite{atk}. Opposite longitudes belong to the same meridian circle. This gives 72 points on six circles. No pole weights are necessary.
+
+The longitude average removes all nonconstant Fourier modes of order at most eleven. For $x^a y^b z^c$ the constant mode vanishes unless $a,b$ are even. When both are even it is a constant times $(1-z^2)^{(a+b)/2}z^c$. Its degree is at most eleven, so Gaussian integration gives the required mean. The factor $1/24$ combines $1/12$ for longitude with $1/2$ for normalized height. Section 2 proves the universal exclusion.
+
+{\small\color{cool}\textbf{Proof materials.} The file \code{proof/universal.json} is part of the proof. The accompanying repository contains two exact verifiers. The theorem concerns degree, with no claim about the fewest samples.}
+\newpage
+\pagehead{2}{A certificate for every arrangement}
+Set $L(x)=\prod_{i=0}^5(n_i\cdot x)$. Its square vanishes on the circles, but it may survive at their poles. Instead use $LQ$, where $Q$ is homogeneous of degree six in $x$ and degree three in each normal. Let $\av$ average over all $6!$ permutations of the normal labels, leaving $x$ fixed. The two identities we need are
+\begin{equation}\label{cert}
+ Q(n_i)=0\quad(0\le i\le 5),\qquad
+ 13!!\,\mean{LQ}=\prod_{i=0}^5\|n_i\|^4+
+       \sum_{j=1}^8 \frac{b_j}{d}\,\av(F_j^2).
+\end{equation}
+Here $13!!=13\cdot11\cdots 1$. All $b_j$ and $d$ are positive integers.
+
+\sub{Specification of the polynomials}
+The data below refer to \code{proof/universal.json}, with lists numbered from one. Put $n_6=x$. Each consecutive pair of digits denotes a dot product. For example,
+\code{0162} denotes $(n_0\cdot n_1)(x\cdot n_2)$. Let $T_k$ be the 158 strings under \code{tests}, $d$ the entry \code{scale}, and $c_1,\ldots,c_{377}$ the integers under \code{coefficients}. Define
+\[
+ Q=d^{-1}\sum_{k=1}^{158} c_k\,\av(T_k),\qquad b_j=c_{369+j}.
+\]
+The $j$th list under \code{squares} gives $F_j$ as a sum of coefficient times monomial. Square this sum \emph{before} averaging. Each $F_j$ depends only on the normals.
+
+\emphlead{Reading the data.}For example, the first test string is \code{434343525252606060616161}. It gives
+$(n_4\cdot n_3)^3(n_5\cdot n_2)^3(x\cdot n_0)^3(x\cdot n_1)^3$
+before averaging.
+
+\sub{Integer verification}
+For an averaged polynomial, relabeled copies of a monomial have identical averages. Sum their coefficients once per class. A relation $(r,s,t)$ denotes the average of $t\det[(n_{r_i}\cdot n_{s_j})]_{i,j=1}^4$, with $t$ a monomial. This determinant vanishes by rank at most three, even for different row and column sets.
+
+\emphlead{Poles.}For $6dQ(n_5)$, in turn swap each of the six possible source labels with 5, replace 6 by 5 and average over permutations fixing 5. This partitions the $6!$ permutations into six sets of $5!$. Add the 90 \code{pole\_relations} with coefficients $c_{159},\ldots,c_{248}$ using the same five-label average. All 190 collected coefficients are zero.
+
+\emphlead{Mean.}For $13!!\,d\mean{LQ}$ discard each $x\cdot x$. For the remaining $2m$ linear factors in $x$, including those from $L$, sum the products of dot products over all pairings, counting repeated vectors by position. Multiply by $13!!/(2m+1)!!$. This is the Gaussian pairing formula divided by the radial moment, since a standard Gaussian in $\RR^3$ has uniform direction independent of its radius. Subtract $d$ times the right side of \eqref{cert} and add the 121 \code{mean\_relations} with $c_{249},\ldots,c_{369}$. All 187 collected coefficients are zero.
+
+\emphlead{Conclusion.}The program \code{proof/universal.py} verifies these integer cancellations and signs. Symmetry and homogeneity give zero at both ends of every normalized axis. The product in \eqref{cert} is strictly positive. Every rule on $X$ reads zero on $LQ$, contradicting exactness.\hfill$\square$
+\newpage
+\pagehead{3}{What earlier rules establish}
+\emphlead{One family of six planes.}The 50 directions in McLaren's Table 2 and Lebedev's formula 11.1 are the normalized signed permutations of
+\[
+ (1,0,0),\qquad(1,1,1),\qquad(1,1,0),\qquad(3,1,1).
+\]
+Two coordinates of each point have the same absolute value. The degree-eleven rule therefore lies on $x=\pm y$, $y=\pm z$, $z=\pm x$ \cite{mc,leb}. Every pole already lies on one of the other circles. The squared product
+$\big[(x^2-y^2)(y^2-z^2)(z^2-x^2)\big]^2$ disproves degree twelve on this support. This is the median-product argument of Heo and Xu under squared coordinates \cite{heo}.
+
+\emphlead{Meridians.}For resolution three, Bellet, Brachet and Croisille give 56 nodes on six equally spaced meridians \cite{bbc}. Their squared harmonic vanishes on those entire meridians, which include their poles. This extends the grid obstruction to that support. Lindblad's polygon lift gives a related weighted-curve construction \cite{lin}.
+
+\sub{A precedent with poles off the circles}
+Put $A=(1+\sqrt5)/2$ and $B=A^{-1}$. Use the twelve normalized signed cyclic permutations of $(A,1,0)$ as poles. The planes are $Ax\pm y=0$ and their cyclic shifts. In Popov's coordinates \cite{pop,pop2} set
+\[
+ u=1+5(Ax^2-By^2)(Ay^2-Bz^2)(Az^2-Bx^2).
+\]
+Since $Ax^2-By^2=B(Ax+y)(Ax-y)$, $u=1$ on all the circles. At the normalized pole $(A,1,0)/\sqrt{A^2+1}$ their product is $-A^2/(A^2+1)^2=-1/5$, so $u=0$ at all poles by symmetry. Popov's moments imply
+\[
+ \mean{u(1-u)}=\frac{16}{21}-\frac{2048}{3003}=\frac{80}{1001}.
+\]
+Thus $u(1-u)$ gives a degree-twelve obstruction for the icosahedral support even with arbitrary weights. This is a deduction from Popov's equations. It requires this specific geometry. Ehler obtains degree nine for a uniform arc and vertex mixture on the same support \cite{ehl}.
+
+\sub{Why an everywhere nonnegative test cannot suffice}
+Suppose the six circles are distinct and one permitted pole is off their union. Assume a polynomial of degree at most twelve vanishes on $X$, is nonnegative on the sphere and is positive somewhere. Average with its antipodal reflection and homogenize each even-degree part to degree twelve with powers of $x^2+y^2+z^2$. The resulting form is nonnegative on $\RR^3$, nonzero and zero on every plane.
+
+Its derivative normal to each plane vanishes there by minimality. Each plane factor thus divides twice. The six distinct factors exhaust degree twelve, giving a positive multiple of $L^2$, which fails at the off-circle pole. Hence a test with positive mean must change sign here. This explains the limitation of the usual square argument \cite{ms}.
+\newpage
+\pagehead{4}{Why the extra directions must be poles}
+What if the six circles are kept, but the six opposite pairs may be chosen freely? Then a positive rule can reach degree thirteen. This example illustrates the scope of the theorem. We make no priority claim for the construction. See also \cite{cy} for equatorial Fourier cancellation.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \atx/\offset/\tone/\txt in {0/0/sea/Own poles,7/15/rust/Free pairs} {
+ \begin{scope}[xshift=\atx cm]
+ \fill[soft] (0,0) circle (1.72);
+ \foreach \k in {0,...,5}{\draw[edge,line width=.62pt] (30*\k:1.72)--(30*\k+180:1.72);}
+ \draw[ink, line width=.7pt] (0,0) circle (1.72);
+ \foreach \k in {0,...,11}{\filldraw[fill=\tone,draw=white,line width=.55pt] (30*\k+\offset:1.72) circle (.086);}
+ \node[font=\sffamily\bfseries,text=\tone] at (0,-2.13){\txt};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+{\small\color{cool}\textbf{Figure 1.} View down the meridians' common axis. Diameters show the great circles edge-on. Only the twelve extra directions are marked. On the left, a quarter turn maps the meridian longitudes onto themselves. On the right, a $15^\circ$ shift places the new points halfway between adjacent longitudes.}
+
+\sub{A positive 96-point rule}
+Choose the seven Gauss--Legendre heights for $dz/2$. At each height divide its mass equally among the twelve longitudes $k\pi/6$. These 84 sites lie on six meridians. The equatorial mass is $256/1225$, obtained by integrating $P_7(z)/(zP_7'(0))$ for the Legendre polynomial $P_7$. Move a total mass of
+\[
+ \delta=\frac{512}{3003}<\frac{256}{1225}
+\]
+uniformly from that equatorial ring to twelve equatorial sites at $k\pi/6+\pi/12$. The original equator retains $20224/525525$. All weights remain positive. None of the new sites is a pole of the six meridians.
+
+Test $(x+iy)^a(x-iy)^b z^c$ with $a+b+c\le13$. These polynomials span by a linear change of coordinates. The frequency is $h=a-b$. Each ring averages to zero for $h$ not divisible by twelve. For $h=0$ the shift has no effect and the height polynomial is integrated exactly.
+
+Only $h=\pm12$ remains. The radial part is $(1-z^2)^6$ or $z(1-z^2)^6$. Oddness handles the latter. For the former the unshifted sum is
+\[
+ \tfrac12\int_{-1}^{1}(1-z^2)^6\,dz=\frac{1024}{3003}=2\delta.
+\]
+The rotation multiplies each of these modes by $-1$, subtracting $2\delta$ and cancelling the error. This proves degree thirteen for the altered support.\hfill$\square$
+\newpage
+\pagehead{5}{Verification and methodology}
+\emphlead{Separate coordinate check.}The second verifier expands the same $Q$ and the eight squares in three coordinates. It omits all 211 determinant corrections. It sorts the exponent pairs of exchangeable normal labels, retaining the evaluated pole separately. For known homogeneous degree, two exponents determine the third. Each representative denotes an \emph{average}, so no orbit-size factor is needed. For even $a,b,c$ with sum twelve it uses
+\[
+ 13!!\,\mean{x^ay^bz^c}=(a-1)!!(b-1)!!(c-1)!!,\qquad (-1)!!=1.
+\]
+Odd exponents give zero. This follows by separating the three Gaussian coordinates and the independent radius. Direct expansion gives zero residuals in 24,457 pole groups and 9,915 mean groups. The two programs share the certificate. Both reject changes to the first coefficient and to the scale in separate tests.
+
+\emphlead{Authorship and AI assistance.}Michael-alt90 initiated and directed this inquiry into geometric sampling, inspired by R.\ Buckminster Fuller. OpenAI's ChatGPT and Codex tools contributed substantially to formulating the problem, developing the argument and certificate, implementing the checks, reviewing literature and writing this paper. Complete historical model identifiers are unavailable. These are internal tests. Independent human review and historical priority remain open.
+
+{\small\color{cool}Paper and data \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad$\cdot$\quad Code \href{https://opensource.org/license/mit}{MIT}\quad$\cdot$\quad The accompanying README gives reproduction details.}
+
+\sub{References}
+\begingroup
+\renewcommand{\section}[2]{}
+\makeatletter
+\renewcommand{\@biblabel}[1]{\sffamily\color{sea}[#1]}
+\makeatother
+\fontsize{10}{11.1}\selectfont
+\begin{thebibliography}{11}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{atk} K. Atkinson.
+\doi{10.1017/S0334270000000278}{Numerical integration on the sphere}. J. Austral. Math. Soc. Ser. B \textbf{23} (1982), 332--347. \S2, Eqs. (2.1)--(2.3).
+\bibitem{mc} A. D. McLaren.
+\doi{10.1090/S0025-5718-1963-0159418-2}{Optimal numerical integration on a sphere}. Math. Comp. \textbf{17} (1963), 361--383. Table 2 and \S6.2.
+\bibitem{leb} V. I. Lebedev.
+\doi{10.1016/0041-5553(75)90133-0}{Values of the nodes and weights of ninth to seventeenth order Gauss--Markov quadrature formulae invariant under the octahedron group with inversion}. USSR Comput. Math. Math. Phys. \textbf{15}(1) (1975), 44--51. Russian original, p. 50, rule 11.1.
+\bibitem{heo} S. Heo and Y. Xu.
+\doi{10.1090/S0025-5718-00-01198-4}{Constructing fully symmetric cubature formulae for the sphere}. Math. Comp. \textbf{70} (2001), 269--279. Theorem 2.1, p. 273.
+\bibitem{bbc} J.-B. Bellet, M. Brachet and J.-P. Croisille.
+\href{https://www.jeanpierre-croisille.fr/images/document/publication/optimalQuadrature_20241121.pdf}{Quadrature on the cubed sphere: the low resolution case}. Preprint, 21 Nov. 2024. Lemma 1, Table 1 and Theorem 3.
+\bibitem{lin} A. Lindblad.
+\href{https://arxiv.org/abs/2505.03056v3}{Asymptotically short generalizations of $t$-design curves}. arXiv:2505.03056v3 (2026). Proposition 5.2 and the regular polygon construction, pp. 16--17.
+\bibitem{pop} A. S. Popov.
+\doi{10.1134/S199542390804006X}{Cubature formulas on a sphere invariant under the icosahedral rotation group}. Numer. Anal. Appl. \textbf{1} (2008), 355--361. Russian original, Eq. (7) and moments, pp. 436--437.
+\bibitem{pop2} A. S. Popov.
+\doi{10.1134/S1995423923040067}{Search for the best cubature formulas on the sphere invariant under the icosahedral rotation group}. Numer. Anal. Appl. \textbf{16} (2023), 348--358. Russian original, pp. 418--420.
+\bibitem{ehl} M. Ehler.
+\doi{10.1007/s00454-026-00861-7}{Hybrid spherical designs}. Discrete Comput. Geom. \textbf{76} (2026), 2021--2054. Corollary 7.3(iv), Table 3.
+\bibitem{ms} W. J. Martin and C. L. Steele.
+\doi{10.1007/s10801-014-0550-5}{On the ideal of the shortest vectors in the Leech lattice and other lattices}. J. Algebr. Comb. \textbf{41} (2015), 707--726. Proposition 2.5.
+\bibitem{cy} Z. Cheng and D. Yu.
+\href{https://arxiv.org/abs/2609.40210v1}{Positive cubature on $S^2$: low-degree rigidity and uniform bounds}. arXiv:2609.40210v1 (2026), \S5.3.
+\end{thebibliography}
+\endgroup
+\end{document}
